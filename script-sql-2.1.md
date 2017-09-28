@@ -10,7 +10,7 @@ Target Server Type    : MYSQL
 Target Server Version : 50719
 File Encoding         : 65001
 
-Date: 2017-09-28 10:18:06
+Date: 2017-09-28 10:29:00
 */
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -25,7 +25,7 @@ CREATE TABLE `url` (
   `date` datetime DEFAULT NULL,
   `html` mediumblob,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for xpath
@@ -35,8 +35,8 @@ CREATE TABLE `xpath` (
   `id_url` int(11) NOT NULL,
   `xpath` varchar(255) NOT NULL,
   `uidisplay` varchar(255) DEFAULT NULL,
-  `elementid` varchar(50) DEFAULT NULL,
-  `elementname` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id_url`,`xpath`),
+  `elementid` varchar(255) DEFAULT NULL,
+  `elementname` varchar(255) DEFAULT NULL,
+  KEY `id_url` (`id_url`),
   CONSTRAINT `xpath_ibfk_1` FOREIGN KEY (`id_url`) REFERENCES `url` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
